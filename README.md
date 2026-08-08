@@ -1,7 +1,7 @@
 # Congestion and Pricing in a Ride-Hailing Market
 
 A continuous-time Markov model of the "wild goose chase" failure mode, and four
-pricing policies evaluated against it — ending with a dynamic program that prices
+pricing policies evaluated against it - ending with a dynamic program that prices
 the opportunity cost of committing a driver.
 
 Calibrated to a 630 km² service area with 20,000 requests per hour against 4,600
@@ -27,7 +27,7 @@ Service time is the ride itself plus the spatially derived pickup time:
 $$\mu_n = \frac{n}{\tau + 2\sqrt{\dfrac{a}{c-n+1}}}$$
 
 The second term in the denominator is what drives the collapse. As $n$ approaches
-$c$ it grows without bound, so $\mu_n$ rises, peaks, and turns over — **the system
+$c$ it grows without bound, so $\mu_n$ rises, peaks, and turns over - **the system
 does more work and completes fewer rides.**
 
 ![Arrival and service rates](figures/congestion_equilibrium.png)
@@ -63,8 +63,8 @@ the ad hoc two-tier policy raises revenue 11% while cutting unserved demand from
 fleet with enough free drivers to keep pickups short.
 
 **Optimizing the posted price schedule is worth almost nothing.** The grid search
-moves the two-tier trigger from n=215 to n=197 and the surge from $30 to $23.50 —
-earlier and cheaper than intuition suggests — for 6.3%. Replacing the step with a
+moves the two-tier trigger from n=215 to n=197 and the surge from $30 to $23.50,
+earlier and cheaper than intuition suggests, for 6.3%. Replacing the step with a
 ramp adds 1.1% more by removing the discontinuity that repels the chain from
 states just above the trigger. But every posted-price policy lands between
 $303,804 and $326,640, an 8% spread.
@@ -72,7 +72,7 @@ $303,804 and $326,640, an 8% spread.
 ![Ramp cap sensitivity](figures/ramp_cap_sensitivity.png)
 
 The ramp's cap optimum is interior at $26.00, and revenue falls monotonically
-above it — $316,456 at a $40 cap. A high cap raises prices across the states that
+above it, $316,456 at a $40 cap. A high cap raises prices across the states that
 carry real probability mass rather than only in the rarely-visited tail.
 
 Fleet expansion is the weaker lever: productive share peaks at 78.2% near 6,100
@@ -85,7 +85,7 @@ drivers, a 33% fleet expansion for about four points of productivity.
 ## Pricing the opportunity cost
 
 Posted prices let riders self-select. Suppose instead the platform observed a
-rider's valuation $V$ before dispatch. Committing a driver is not free — it moves
+rider's valuation $V$ before dispatch. Committing a driver is not free, it moves
 the system to a state with one fewer idle driver, lengthening every future pickup.
 The right comparison is immediate revenue against continuation cost, which makes
 this a dynamic program rather than a static threshold.
@@ -100,7 +100,7 @@ stays at $n$. Factoring $h_{n+1}$ out of the maximum,
 
 $$\max(V + h_{n+1},\, h_n) = h_{n+1} + \max(V,\, h_n - h_{n+1})$$
 
-so the optimal policy is a threshold rule — accept iff $V \geq \theta_n$, where
+so the optimal policy is a threshold rule, accept iff $V \geq \theta_n$, where
 
 $$\theta_n = h_n - h_{n+1}$$
 
@@ -113,7 +113,7 @@ scarcity and takes nearly everything when supply is ample.
 The threshold climbs from $5.95 in an empty system to $40 at capacity, far steeper
 than any posted schedule. But note where the stationary mass sits: the divergence
 happens above n=225, which the system almost never visits. **The DP's 29% advantage
-is not better congestion control — it is surplus extraction.** A posted price both
+is not better congestion control, it is surplus extraction.** A posted price both
 filters riders and caps what the platform collects from those who would have paid
 more. The threshold only filters.
 
@@ -134,7 +134,7 @@ biased upward, and biased hardest in the region the policy most depends on.
 
 This is structurally the newsvendor problem: a manager forecasting demand from
 sales data, with lost sales never recorded, systematically underestimates demand.
-The remedy is the same. The missing data has to be generated deliberately —
+The remedy is the same. The missing data has to be generated deliberately,
 randomized price experimentation across a small share of requests would
 reconstruct the uncensored tail.
 
@@ -154,7 +154,7 @@ Results are conditional on modeling choices a production system would revisit.
 - **Constant demand.** A fixed 20,000 requests/hour ignores diurnal and weekly
   cycles, so the optimal fleet and price thresholds are almost certainly
   time-varying.
-- **Memoryless service.** The birth–death formulation assumes exponential service
+- **Memoryless service.** The birth-death formulation assumes exponential service
   times; actual trip durations are closer to log-normal, with lighter tails.
 - **Uniform spatial density.** Free drivers are assumed uniform within a region,
   which understates pickup times where drivers cluster around demand hotspots.
@@ -168,7 +168,7 @@ Results are conditional on modeling choices a production system would revisit.
   riders at all times, with no segmentation by trip length, time of day, or
   history.
 - **Speed calibration.** Effective driver speed is set to 15 km/hr so the spatial
-  Poisson cancellation formula and the expected-pickup-time derivation resolve to
+  Poisson cancellation formula and the expected-picku-time derivation resolve to
   the same physics. Without that calibration the two expressions imply different
   speeds and the model is internally inconsistent.
 
@@ -182,7 +182,7 @@ Two places where the obvious implementation fails.
 states and rate ratios far from unity, the unnormalized products reach zero long
 before the distribution is assembled. The solver instead anchors at the state
 where $\lambda$ and $\mu$ cross, sets its unnormalized mass to 1, and propagates
-outward in both directions before normalizing — keeping every intermediate product
+outward in both directions before normalizing, keeping every intermediate product
 inside representable range.
 
 **Value iteration must be re-centred each sweep.** Under the average-reward
@@ -239,10 +239,9 @@ python -m pytest tests -q   # 17 tests
 
 ## Acknowledgments
 
-The original analysis — the birth–death formulation, baseline evaluation, fleet
-sweep, and two-tier pricing search — was joint work with Eric Sullivan. The
-dynamic program, ramp optimization, corrected flat-price baseline, test suite, and
-this implementation are my own.
+The original analysis, the birth–death formulation, baseline evaluation, fleet
+sweep, and two-tier pricing search, was joint work with my friend Eric Sullivan. The dynamic program, ramp optimization, corrected flat-price baseline, test suite, 
+and this implementation are my own.
 
 Generative AI was used during the original analysis for code drafting and
 debugging. The dynamic program and the results in this repository were derived and
